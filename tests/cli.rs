@@ -49,3 +49,18 @@ fn bad_hex_exits_one() {
     assert_eq!(stdout, "");
     assert!(stderr.starts_with("error:"), "stderr was {stderr}");
 }
+
+#[test]
+fn missing_expression_exits_two() {
+    let (stdout, stderr, code) = run(&[]);
+    assert_eq!(code, 2);
+    assert_eq!(stdout, "");
+    assert!(stderr.contains("missing expression"), "stderr was {stderr}");
+}
+
+#[test]
+fn unknown_flag_exits_two() {
+    let (_, stderr, code) = run(&["--nope"]);
+    assert_eq!(code, 2);
+    assert!(stderr.contains("unknown flag"), "stderr was {stderr}");
+}
